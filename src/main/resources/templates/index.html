@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Car Showroom</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <!-- SHOWROOM DETAILS -->
+    <div class="showroom-box">
+        <h1 th:text="${showroom.name}"></h1>
+        <p>Owner : <span th:text="${showroom.owner}"></span></p>
+        <p>📍 <span th:text="${showroom.address}"></span></p>
+        <p>📞 <span th:text="${showroom.phone}"></span></p>
+        <p>✉ <span th:text="${showroom.email}"></span></p>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <h2 class="title"> Showroom Dashboard</h2>
+    <h2 class="title">Search Car</h2>
+
+    <form action="/search" method="get" class="search-box">
+        <input type="text" name="keyword" placeholder="Search by brand or model" required>
+
+        <button type="submit">Search</button>
+        <a href="/"><button type="button">Reset</button></a>
+    </form>
+
+
+    <div class="stats">
+        <div class="card">
+            <h3>Total Stock</h3>
+            <p id="stock">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Cars Sold</h3>
+            <p id="sold">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Profit</h3>
+            <p id="profit">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Loss</h3>
+            <p id="loss">0</p>
+        </div>
+    </div>
+
+    <!-- ADD CAR -->
+    <h2 class="title">Add New Car</h2>
+    <form action="/add" method="post" enctype="multipart/form-data">
+        <input type="text" name="brand" placeholder="Brand" required>
+        <input type="text" name="model" placeholder="Model" required>
+        <input type="number" name="price" placeholder="Price" required>
+        <input type="file" name="photoFile" required>
+        <button>Add Car</button>
+    </form>
+
+    <!-- TABLE -->
+    <h2 class="title">Available Cars</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price</th>
+            <th>Photo</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="car : ${cars}">
+            <td th:text="${car.id}"></td>
+            <td th:text="${car.brand}"></td>
+            <td th:text="${car.model}"></td>
+            <td th:text="${car.price}"></td>
+
+            <td>
+                <img th:src="@{'/uploads/' + ${car.photo}}" width="120">
+
+            </td>
+
+            <td th:text="${car.sold ? 'Sold' : 'Available'}"></td>
+            <td>
+                <a th:if="${!car.sold}" th:href="@{/sell/{id}(id=${car.id})}">
+                    <button class="sell-btn">Sell</button>
+                </a>
+
+                <a th:href="@{/delete/{id}(id=${car.id})}">
+                    <button class="delete-btn">Delete</button>
+                </a>
+            </td>
+
+        </tr>
+    </table>
+
+</div>
+
+<script th:src="@{/script.js}"></script>
+</body>
+</html>

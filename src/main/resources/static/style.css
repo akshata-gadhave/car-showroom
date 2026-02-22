@@ -1,0 +1,115 @@
+body{
+    margin:0;
+    font-family: Arial;
+    background: url('/carbg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.overlay{
+    background: rgba(0,0,0,0.7);
+    min-height: 100vh;
+    padding:40px;
+    color:white;
+}
+
+.showroom-box{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title{
+    text-align:center;
+    margin-top:40px;
+}
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+    width:200px;
+    text-align:center;
+    box-shadow:0 0 10px black;
+}
+
+.form-box{
+    text-align:center;
+    margin:20px;
+}
+
+.form-box input{
+    padding:10px;
+    margin:5px;
+    width:200px;
+}
+
+button{
+    padding:10px 20px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+table{
+    width:90%;
+    margin:auto;
+    background:white;
+    color:black;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid black;
+}
+.sell-btn{
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-btn{
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.delete-btn:hover{
+    background: #c0392b;
+}
+.search-box{
+    margin: 20px 0;
+    text-align: center;
+}
+
+.search-box input{
+    padding: 8px;
+    width: 220px;
+    border-radius: 5px;
+    border: none;
+}
+
+.search-box button{
+    padding: 8px 15px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
